@@ -1,0 +1,71 @@
+@layer tailwind;
+
+@import 'tailwindcss' layer(tailwind);
+
+@theme inline {
+  --font-sf-pro: 'SF Pro', var(--font-sans);
+}
+
+@theme {
+  --container-8xl: 100rem;
+
+  --color-surface: #bfbfbf;
+  --color-primary-1: #1d3446;
+  --color-primary-2: #293946;
+  --color-accent: #db2516;
+
+  --font-weight-heavy: 860;
+
+  --text-4_25xl: 2.5rem;
+  --text-4_25xl--line-height: 1.2;
+
+  --image-banner-mobile: url('/images/banner-mobile.webp');
+  --image-banner-desktop: url('/images/banner-desktop.webp');
+  --image-radar-complex-table-border: url('/images/radar-complex-table-border.svg');
+  --image-optical-television-module-table-border: url('/images/optical-television-module-table-border.svg');
+
+  --inset-shadow-button: inset 0 -10px 10px 0 #202b7d;
+  --inset-shadow-feature: inset 0 -16px 16px 0 #c9c9c9;
+
+  --grid-template-rows-layout: auto 1fr auto;
+  --grid-template-columns-header: minmax(7.5rem, 1fr) minmax(auto, 85rem) minmax(7.5rem, 1fr);
+}
+
+@custom-variant data-active (&[data-ui~="active"]);
+
+@utility flex-w-* {
+  flex-basis: --spacing(--value(number));
+  flex-basis: --value([length], [percentage]);
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+@utility flex-center {
+  align-items: center;
+  justify-content: center;
+}
+
+html {
+  font-size: 5vw;
+  background-color: #fff;
+}
+
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: 1vw;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  @apply font-sf-pro text-base/5.5 text-black lg:pb-10 lg:text-base/7;
+}
+
+a {
+  @apply hover:underline;
+}
